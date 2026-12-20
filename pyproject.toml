@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-mock-server-lite"
+version = "0.1.0"
+description = "Mock the OpenAI and Anthropic APIs in pytest with no Node and no network: raw-request matching, SDK-verified wires, real API calls blocked."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "NHTanvir" }]
+keywords = ["pytest", "mock", "openai", "anthropic", "llm", "testing", "fixtures", "sse"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Typing :: Typed"]
+
+[project.scripts]
+llm-mock = "llm_mock_server_lite.cli:main"
+
+[project.entry-points.pytest11]
+llm_mock_server_lite = "llm_mock_server_lite.plugin"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.4.1", "openai", "anthropic"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_mock_server_lite"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+llm_mock_strict = "true"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = ["E", "F", "I", "UP", "B", "PLW1514"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
